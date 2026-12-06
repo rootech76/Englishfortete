@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Pet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#6c5ce7">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4f1ff;color:#2d2a4a}
+#app{max-width:520px;margin:0 auto;padding:14px}
+button{font:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 2px 8px #0001}
+.pet{font-size:56px;animation:bob 2s infinite}.pet.hop{animation:hop .5s}
+@keyframes bob{50%{transform:translateY(-5px)}}@keyframes hop{50%{transform:translateY(-20px) scale(1.2)}}
+.top>div:nth-child(2){flex:1}.sm{font-size:13px;opacity:.7}
+.sk{text-align:center;font-weight:700;font-size:20px}.sk span{display:block;font-size:11px;font-weight:400}
+.bar{height:10px;background:#e3defa;border-radius:9px;overflow:hidden;margin-top:6px;flex:1}.bar i{display:block;height:100%;background:#6c5ce7;border-radius:9px}
+h2{margin:18px 4px 8px}
+.st{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:0 2px 6px #0001;text-align:left;color:inherit}
+.st .em{font-size:34px}.st .g{flex:1}.st.lk{opacity:.45}
+.b,.b2{background:#6c5ce7;color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:700;margin-top:8px}
+.b2{width:100%;background:#00b894}.b2:disabled{background:#bbb}
+.lnk{background:none;border:0;color:#6c5ce7;font-size:16px;padding:10px}
+.box{background:#fff;border-radius:14px;padding:12px;margin-top:10px}.warn{background:#ffeaa7}
+input[type=text],input:not([type]){font:inherit;padding:10px;border:2px solid #cfc8f5;border-radius:12px;width:100%;margin:6px 0}
+.hd{display:flex;align-items:center;gap:8px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-top:10px;text-align:center;box-shadow:0 2px 8px #0001}
+.big{font-size:84px}.w{font-size:34px;font-weight:800}.sp{background:none;border:0;font-size:28px}
+.op{display:block;width:100%;font-size:20px;padding:14px;margin-top:8px;background:#f4f1ff;border:2px solid #cfc8f5;border-radius:14px;color:inherit}
+.op.ok{background:#55efc4;border-color:#00b894}.op.no{background:#fab1a0;border-color:#d63031}
+.f{margin-top:12px;padding:12px;border-radius:14px;font-size:18px}.f.ok{background:#dffcf0}.f.no{background:#ffe3dc}
+.end{text-align:center}.end .big{font-size:96px}
+</style></head><body><div id="app"></div>
+<script>
+const K='enpet.v1';
+const RAW=[
+['Cores','🎨','red:vermelho:🔴 blue:azul:🔵 green:verde:🟢 yellow:amarelo:🟡 orange:laranja:🟠 purple:roxo:🟣 black:preto:⚫ white:branco:⚪ brown:marrom:🟤 pink:rosa:🌸'],
+['Números','🔢','one:um:1️⃣ two:dois:2️⃣ three:três:3️⃣ four:quatro:4️⃣ five:cinco:5️⃣ six:seis:6️⃣ seven:sete:7️⃣ eight:oito:8️⃣ nine:nove:9️⃣ ten:dez:🔟'],
+['Animais','🐶','dog:cachorro:🐶 cat:gato:🐱 bird:pássaro:🐦 fish:peixe:🐟 horse:cavalo:🐴 cow:vaca:🐮 pig:porco:🐷 rabbit:coelho:🐰 duck:pato:🦆 lion:leão:🦁'],
+['Família','👪','mother:mãe:👩 father:pai:👨 brother:irmão:👦 sister:irmã:👧 baby:bebê:👶 grandmother:avó:👵 grandfather:avô:👴 friend:amigo:🤝 teacher:professora:🧑‍🏫 family:família:👪'],
+['Comida','🍎','apple:maçã:🍎 banana:banana:🍌 bread:pão:🍞 milk:leite:🥛 water:água:💧 egg:ovo:🥚 cheese:queijo:🧀 rice:arroz:🍚 cake:bolo:🍰 juice:suco:🧃'],
+['Escola e casa','🏫','book:livro:📖 pencil:lápis:✏️ bag:mochila:🎒 school:escola:🏫 chair:cadeira:🪑 computer:computador:💻 clock:relógio:⏰ ball:bola:⚽ house:casa:🏠 door:porta:🚪'],
+['Corpo','🖐️','eye:olho:👁️ ear:orelha:👂 nose:nariz:👃 mouth:boca:👄 hand:mão:✋ foot:pé:🦶 hair:cabelo:💇 tooth:dente:🦷 leg:perna:🦵 arm:braço:💪'],
+['Roupas','👕','shirt:camiseta:👕 pants:calça:👖 dress:vestido:👗 shoes:sapatos:👟 hat:chapéu:🎩 socks:meias:🧦 jacket:casaco:🧥 glasses:óculos:👓 gloves:luvas:🧤 scarf:cachecol:🧣'],
+['Verbos','🏃','eat:comer:🍽️ drink:beber:🥤 sleep:dormir:😴 run:correr:🏃 walk:andar:🚶 read:ler:📖 write:escrever:✍️ play:brincar:🎮 sing:cantar:🎤 swim:nadar:🏊'],
+['Frases básicas','💬','hello:olá:👋 goodbye:tchau:🙋 please:por_favor:🙏 thank_you:obrigado:😊 sorry:desculpa:😔 yes:sim:✅ no:não:❌ good_morning:bom_dia:🌅 good_night:boa_noite:🌙 how_are_you:como_vai_você:🤗']
+];
+const ST=RAW.map(([n,e,s],i)=>({i,n,e,c:s.split(' ').map(x=>{const p=x.split(':').map(y=>y.replace(/_/g,' '));return{en:p[0],pt:p[1],em:p[2],s:i}})}));
+const PETS=[[0,'🥚','Ovo'],[20,'🐣','Filhote'],[60,'🐥','Pintinho'],[120,'🦉','Coruja sábia'],[200,'🦄','Unicórnio']];
+const OKS=['Muito bem!','Isso aí!','Perfeito!','Arrasou!','Boa!'];
+const $=document.getElementById('app');
+const def=()=>({pet:'',xp:0,streak:0,best:0,last:'',bk:'',c:{}});
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sh=a=>a.sort(()=>Math.random()-.5);
+let S=load(),V='home',Q=null;
+function load(){try{return Object.assign(def(),JSON.parse(localStorage.getItem(K)))}catch(e){return def()}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+const lv=c=>(S.c[c.en]||{}).l||0;
+const pct=s=>s.c.filter(c=>lv(c)>=2).length/s.c.length;
+const unl=i=>i===0||pct(ST[i-1])>=.8;
+const reinf=()=>ST.filter(s=>unl(s.i)).flatMap(s=>s.c).filter(c=>S.c[c.en]&&S.c[c.en].bad>0&&lv(c)<2);
+function pet(){let k=0;PETS.forEach((p,i)=>{if(S.xp>=p[0])k=i});const n=PETS[k+1];return{k,e:PETS[k][1],n:PETS[k][2],pc:n?Math.round((S.xp-PETS[k][0])/(n[0]-PETS[k][0])*100):100}}
+function touch(){const t=fmt(new Date());if(S.last!==t){S.streak=S.last===fmt(new Date(Date.now()-864e5))?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak)}}
+function draw(){$.innerHTML=V==='home'?home():V==='q'?qv():V==='end'?endv():cfg();window.scrollTo(0,0)}
+function home(){
+ const p=pet(),t=fmt(new Date()),y=fmt(new Date(Date.now()-864e5)),sk=(S.last===t||S.last===y)?S.streak:0,rf=reinf().length;
+ let h=`<div class=top><div class=pet>${p.e}</div><div><b>${esc(S.pet||'Meu bichinho')}</b><div class=sm>${p.n} · ${S.xp} pontos</div><div class=bar><i style="width:${p.pc}%"></i></div></div><div class=sk>🔥 ${sk}<span>dias</span></div></div>`;
+ if(!S.pet)h+=`<div class=box>Dê um nome ao seu bichinho:<input id=nm maxlength=14><button class=b onclick="setName()">Salvar</button></div>`;
+ if(S.xp>0&&(!S.bk||(new Date(t)-new Date(S.bk))/864e5>7))h+=`<div class="box warn">💾 Peça ajuda para fazer um backup em “Backup e ajustes”.</div>`;
+ h+=`<h2>Etapas</h2>`;
+ ST.forEach(s=>{const u=unl(s.i),pc=Math.round(pct(s)*100);h+=`<button class="st ${u?'':'lk'}" ${u?`onclick="go(${s.i})"`:'disabled'}><span class=em>${u?s.e:'🔒'}</span><span class=g><b>${s.n}</b><div class=bar><i style="width:${pc}%"></i></div></span><span>${pc}%</span></button>`});
+ h+=`<div class=sm style="margin:0 4px 8px">Domine 80% de uma etapa para abrir a próxima.</div>`;
+ h+=`<button class=b2 ${rf?'':'disabled'} onclick="goR()">🔁 Reforço (${rf})</button><button class=lnk onclick="V='cfg';draw()">⚙️ Backup e ajustes</button>`;
+ return h}
+function setName(){const v=document.getElementById('nm').value.trim();if(v){S.pet=v;save();draw()}}
+function go(i){begin(ST[i].c)}
+function goR(){begin(reinf())}
+function begin(pool){
+ const list=pool.map(c=>[c,lv(c)+Math.random()]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
+ Q={list,i:0,ok:0,ub:ST.map(s=>unl(s.i)),pk:pet().k};nextQ()}
+function nextQ(){
+ if(Q.i>=Q.list.length){V='end';draw();return}
+ const c=Q.list[Q.i],l=lv(c),r=Math.random();
+ Q.c=c;Q.done=false;Q.t=l>=2&&r<.6?'ty':(l>=1&&r<.5?'pe':'ep');
+ Q.opts=Q.t==='ty'?null:sh([c,...sh(ST[c.s].c.filter(x=>x!==c)).slice(0,3)]);
+ V='q';draw();if(Q.t==='ep')say(c.en);
+ if(Q.t==='ty')document.getElementById('ty').focus()}
+function qv(){
+ const c=Q.c;
+ let h=`<div class=hd><button class=lnk onclick="V='home';draw()">✖</button><div class=bar><i style="width:${Q.i/Q.list.length*100}%"></i></div></div><div class=card><div class=big>${c.em}</div>`;
+ if(Q.t==='ep')h+=`<div class=w>${c.en} <button class=sp onclick="say('${c.en}')">🔊</button></div><p>O que significa?</p>`;
+ else if(Q.t==='pe')h+=`<div class=w>${c.pt}</div><p>Como se diz em inglês?</p>`;
+ else h+=`<div class=w>${c.pt}</div><p>Escreva em inglês:</p><input id=ty autocomplete=off autocapitalize=off spellcheck=false onkeydown="if(event.key==='Enter')chkT()"><button class=b onclick="chkT()">Verificar</button>`;
+ if(Q.t!=='ty')h+=Q.opts.map((o,k)=>`<button class=op id=o${k} onclick="pick(${k})">${Q.t==='ep'?o.pt:o.en}</button>`).join('');
+ return h+`</div><div id=fb></div>`}
+function pick(k){
+ if(Q.done)return;const ok=Q.opts[k]===Q.c;
+ document.getElementById('o'+k).classList.add(ok?'ok':'no');
+ if(!ok)document.getElementById('o'+Q.opts.indexOf(Q.c)).classList.add('ok');
+ fin(ok)}
+function chkT(){if(Q.done)return;fin(document.getElementById('ty').value.trim().toLowerCase()===Q.c.en)}
+function fin(ok){
+ Q.done=true;const c=Q.c,s=S.c[c.en]||(S.c[c.en]={l:0,bad:0});
+ if(ok){s.l=Math.min(3,s.l+1);S.xp++;Q.ok++}else{s.l=0;s.bad++}
+ touch();save();if(Q.t!=='ep')say(c.en);
+ const fb=document.getElementById('fb'),p=pet().e;
+ if(ok){fb.innerHTML=`<div class="f ok">${p} ${OKS[Math.floor(Math.random()*OKS.length)]}</div>`;setTimeout(nx,900)}
+ else fb.innerHTML=`<div class="f no">😢 Quase! <b>${c.en}</b> = ${c.pt}<br><button class=b onclick="nx()">Continuar</button></div>`}
+function nx(){Q.i++;nextQ()}
+function endv(){
+ const n=Q.list.length,st=Q.ok/n>=.8?'⭐⭐⭐':Q.ok/n>=.5?'⭐⭐':'⭐';
+ const nu=ST.filter(s=>unl(s.i)&&!Q.ub[s.i]),p=pet();
+ let h=`<div class="end card"><div class=big>${p.e}</div><h2>${st}</h2><p>Você acertou ${Q.ok} de ${n}!</p>`;
+ if(nu.length)h+=`<p>🎉 Nova etapa aberta: <b>${nu[0].n}</b></p>`;
+ if(p.k>Q.pk)h+=`<p>✨ ${esc(S.pet||'Seu bichinho')} evoluiu para <b>${p.n}</b>!</p>`;
+ return h+`<button class=b onclick="V='home';draw()">Continuar</button></div>`}
+function cfg(){
+ return `<div class=hd><button class=lnk onclick="V='home';draw()">← Voltar</button></div><div class=box><b>💾 Backup</b><p class=sm>Último backup: ${S.bk||'nunca'}. Guarde o arquivo no Google Drive dos pais, num pen drive ou envie por e-mail.</p><button class=b onclick="exp()">Salvar backup</button><p><label class=sm>Restaurar backup:<br><input type=file accept=".json" onchange="imp(event)"></label></p></div><div class=box><b>🗑️ Apagar progresso</b><br><button class=b style="background:#d63031" onclick="rst()">Apagar tudo</button></div><div class=box><b>📲 Instalar</b><p class=sm>No Chrome, use o ícone de instalar na barra de endereço, ou menu ⋮ → “Instalar English Pet”.</p></div>`}
+function exp(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-pet-backup-'+fmt(new Date())+'.json';a.click();S.bk=fmt(new Date());save();draw()}
+function imp(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d||typeof d.c!=='object')throw 0;S=Object.assign(def(),d);save();V='home';draw();alert('Backup restaurado!')}).catch(()=>alert('Arquivo inválido.'))}
+function rst(){if(confirm('Apagar todo o progresso?')){S=def();save();V='home';draw()}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&V==='home')location.reload()})}
+draw();
+</script></body></html>
