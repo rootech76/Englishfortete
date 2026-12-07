@@ -30,6 +30,7 @@ input[type=text],input:not([type]){font:inherit;padding:10px;border:2px solid #c
 .op.ok{background:#55efc4;border-color:#00b894}.op.no{background:#fab1a0;border-color:#d63031}
 .f{margin-top:12px;padding:12px;border-radius:14px;font-size:18px}.f.ok{background:#dffcf0}.f.no{background:#ffe3dc}
 .end{text-align:center}.end .big{font-size:96px}
+.gl{display:flex;justify-content:center}.gl svg{max-width:60%;height:auto;animation:pop .4s}@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
 </style></head><body><div id="app"></div>
 <script>
 const K='enpet.v1';
@@ -80,6 +81,16 @@ function goR(){begin(reinf())}
 function begin(pool){
  const list=pool.map(c=>[c,lv(c)+Math.random()]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
  Q={list,i:0,ok:0,ub:ST.map(s=>unl(s.i)),pk:pet().k};nextQ()}
+function girl(m){
+ const hr='#2b2118',sk='#f3cfae',lp='#b8323a';
+ const eye=(x,dx,dy)=>`<path d="M${x-11} 110 Q${x} 99 ${x+11} 110 Q${x} 118 ${x-11} 110Z" fill="#fff" stroke="${hr}" stroke-width="2"/><circle cx="${x+dx}" cy="${110+dy}" r="5" fill="#3a2a1e"/><circle cx="${x+dx+1.5}" cy="${108.5+dy}" r="1.6" fill="#fff"/>`;
+ const hap=x=>`<path d="M${x-10} 112 Q${x} 99 ${x+10} 112" fill="none" stroke="${hr}" stroke-width="4" stroke-linecap="round"/>`;
+ const br=d=>`<path d="${d}" fill="none" stroke="${hr}" stroke-width="3.5" stroke-linecap="round"/>`;
+ let e,b,mo,x='';
+ if(m==='happy'){e=hap(78)+hap(122);b=br('M66 92 Q78 85 90 92')+br('M110 92 Q122 85 134 92');mo=`<path d="M82 128 Q100 156 118 128Z" fill="${lp}" stroke="${lp}" stroke-width="3" stroke-linejoin="round"/><path d="M91 141 Q100 149 109 141 Q100 138 91 141Z" fill="#ff8f9b"/>`;x='<circle cx="64" cy="128" r="9" fill="#ff9aa2" opacity=".5"/><circle cx="136" cy="128" r="9" fill="#ff9aa2" opacity=".5"/>'}
+ else if(m==='sad'){e=eye(78,0,2)+eye(122,0,2);b=br('M66 95 Q78 93 90 86')+br('M110 86 Q122 93 134 95');mo=`<path d="M88 142 Q100 129 112 142" fill="none" stroke="${lp}" stroke-width="3.5" stroke-linecap="round"/>`;x='<path d="M72 120 Q67 130 72 135 Q78 130 72 120Z" fill="#7fd4ff"/>'}
+ else{e=eye(78,4,-3)+eye(122,4,-3);b=br('M66 94 Q78 88 90 93')+br('M110 85 Q122 77 134 87');mo=`<path d="M90 136 Q100 131 113 137" fill="none" stroke="${lp}" stroke-width="3.5" stroke-linecap="round"/>`;x='<circle cx="170" cy="40" r="20" fill="#fff" stroke="#6c5ce7" stroke-width="3"/><text x="170" y="49" text-anchor="middle" font-size="26" font-weight="700" fill="#6c5ce7">?</text><circle cx="152" cy="66" r="4" fill="#6c5ce7"/><circle cx="145" cy="78" r="2.5" fill="#6c5ce7"/>'}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="170" height="187" role="img" aria-label="Menina"><path d="M36 108 Q36 28 100 26 Q164 28 164 108 L164 152 Q152 162 140 150 L60 150 Q48 162 36 152Z" fill="${hr}"/><rect x="86" y="140" width="28" height="36" rx="10" fill="${sk}"/><path d="M30 220 Q32 168 78 162 Q100 178 122 162 Q168 168 170 220Z" fill="#4ecdc4"/><ellipse cx="100" cy="104" rx="52" ry="56" fill="${sk}"/><path d="M46 98 Q44 36 100 34 Q156 36 154 98 Q152 74 100 78 Q48 74 46 98Z" fill="${hr}"/>${b}${e}<path d="M98 121 Q100 124 102 121" fill="none" stroke="#c99a76" stroke-width="2" stroke-linecap="round"/>${mo}${x}</svg>`}
 function nextQ(){
  if(Q.i>=Q.list.length){V='end';draw();return}
  const c=Q.list[Q.i],l=lv(c),r=Math.random();
@@ -89,7 +100,7 @@ function nextQ(){
  if(Q.t==='ty')document.getElementById('ty').focus()}
 function qv(){
  const c=Q.c;
- let h=`<div class=hd><button class=lnk onclick="V='home';draw()">✖</button><div class=bar><i style="width:${Q.i/Q.list.length*100}%"></i></div></div><div class=card><div class=big>${c.em}</div>`;
+ let h=`<div class=hd><button class=lnk onclick="V='home';draw()">✖</button><div class=bar><i style="width:${Q.i/Q.list.length*100}%"></i></div></div><div class=card><div class=gl id=gl>${girl('think')}</div>`;
  if(Q.t==='ep')h+=`<div class=w>${c.en} <button class=sp onclick="say('${c.en}')">🔊</button></div><p>O que significa?</p>`;
  else if(Q.t==='pe')h+=`<div class=w>${c.pt}</div><p>Como se diz em inglês?</p>`;
  else h+=`<div class=w>${c.pt}</div><p>Escreva em inglês:</p><input id=ty autocomplete=off autocapitalize=off spellcheck=false onkeydown="if(event.key==='Enter')chkT()"><button class=b onclick="chkT()">Verificar</button>`;
@@ -105,6 +116,7 @@ function fin(ok){
  Q.done=true;const c=Q.c,s=S.c[c.en]||(S.c[c.en]={l:0,bad:0});
  if(ok){s.l=Math.min(3,s.l+1);S.xp++;Q.ok++}else{s.l=0;s.bad++}
  touch();save();if(Q.t!=='ep')say(c.en);
+ const gl=document.getElementById('gl');if(gl)gl.innerHTML=girl(ok?'happy':'sad');
  const fb=document.getElementById('fb'),p=pet().e;
  if(ok){fb.innerHTML=`<div class="f ok">${p} ${OKS[Math.floor(Math.random()*OKS.length)]}</div>`;setTimeout(nx,900)}
  else fb.innerHTML=`<div class="f no">😢 Quase! <b>${c.en}</b> = ${c.pt}<br><button class=b onclick="nx()">Continuar</button></div>`}
@@ -112,7 +124,7 @@ function nx(){Q.i++;nextQ()}
 function endv(){
  const n=Q.list.length,st=Q.ok/n>=.8?'⭐⭐⭐':Q.ok/n>=.5?'⭐⭐':'⭐';
  const nu=ST.filter(s=>unl(s.i)&&!Q.ub[s.i]),p=pet();
- let h=`<div class="end card"><div class=big>${p.e}</div><h2>${st}</h2><p>Você acertou ${Q.ok} de ${n}!</p>`;
+ let h=`<div class="end card"><div class=gl>${girl(Q.ok/n>=.5?'happy':'think')}</div><h2>${st}</h2><p>Você acertou ${Q.ok} de ${n}!</p>`;
  if(nu.length)h+=`<p>🎉 Nova etapa aberta: <b>${nu[0].n}</b></p>`;
  if(p.k>Q.pk)h+=`<p>✨ ${esc(S.pet||'Seu bichinho')} evoluiu para <b>${p.n}</b>!</p>`;
  return h+`<button class=b onclick="V='home';draw()">Continuar</button></div>`}
