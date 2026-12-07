@@ -17,7 +17,7 @@ button{font:inherit;cursor:pointer}
 .bar{height:10px;background:#e3defa;border-radius:9px;overflow:hidden;margin-top:6px;flex:1}.bar i{display:block;height:100%;background:#6c5ce7;border-radius:9px}
 h2{margin:18px 4px 8px}
 .st{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:0 2px 6px #0001;text-align:left;color:inherit}
-.st .em{font-size:34px}.st .g{flex:1}.st.lk{opacity:.45}
+.st .em{font-size:34px}.st .g{flex:1}.st.lk{opacity:.45}.st.pri{background:#fff3e0;border:2px solid #e17055}.st.old{background:#e8f4fd;border:2px solid #0984e3}
 .b,.b2{background:#6c5ce7;color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:700;margin-top:8px}
 .b2{width:100%;background:#00b894}.b2:disabled{background:#bbb}
 .lnk{background:none;border:0;color:#6c5ce7;font-size:16px;padding:10px}
@@ -44,9 +44,13 @@ const RAW=[
 ['Corpo','🖐️','eye:olho:👁️ ear:orelha:👂 nose:nariz:👃 mouth:boca:👄 hand:mão:✋ foot:pé:🦶 hair:cabelo:💇 tooth:dente:🦷 leg:perna:🦵 arm:braço:💪'],
 ['Roupas','👕','shirt:camiseta:👕 pants:calça:👖 dress:vestido:👗 shoes:sapatos:👟 hat:chapéu:🎩 socks:meias:🧦 jacket:casaco:🧥 glasses:óculos:👓 gloves:luvas:🧤 scarf:cachecol:🧣'],
 ['Verbos','🏃','eat:comer:🍽️ drink:beber:🥤 sleep:dormir:😴 run:correr:🏃 walk:andar:🚶 read:ler:📖 write:escrever:✍️ play:brincar:🎮 sing:cantar:🎤 swim:nadar:🏊'],
-['Frases básicas','💬','hello:olá:👋 goodbye:tchau:🙋 please:por_favor:🙏 thank_you:obrigado:😊 sorry:desculpa:😔 yes:sim:✅ no:não:❌ good_morning:bom_dia:🌅 good_night:boa_noite:🌙 how_are_you:como_vai_você:🤗']
+['Frases básicas','💬','hello:olá:👋 goodbye:tchau:🙋 please:por_favor:🙏 thank_you:obrigado:😊 sorry:desculpa:😔 yes:sim:✅ no:não:❌ good_morning:bom_dia:🌅 good_night:boa_noite:🌙 how_are_you:como_vai_você:🤗'],
+['Lição 29 · Palavras','🌟','sweet:doce_(gentil):🍬 careful:cuidadoso(a):⚠️ selfish:egoísta:😤 polite:educado(a):🙂 rude:mal-educado(a):😠 helpful:prestativo(a):🤝 siblings:irmãos:👫 best_friends:melhores_amigos:👭 little_kids:crianças_pequenas:🧒 to_help:ajudar:🙋 to_share:compartilhar:🤲 to_clean:limpar:🧹 to_recycle:reciclar:♻️ plastic:plástico:🧴 metal:metal:🔩 glass:vidro:🥛 paper:papel:📄 nails:unhas:💅 face:rosto:🙂 teeth:dentes:🦷','pri'],
+['Lição 29 · Frases','💬',"I'm_so_sorry:sinto_muito:😔 Excuse_me:com_licença:🙋 My_pleasure:foi_um_prazer:😊 Thanks:obrigado(a):🙏 That's_OK:tudo_bem:👍 No_problem:sem_problema:👌 Help_your_teacher:ajude_sua_professora:🙋 Don't_be_selfish:não_seja_egoísta:🚫 Share_your_colored_pencils:compartilhe_seus_lápis_de_cor:✏️ Be_helpful_to_your_best_friend:seja_prestativo_com_seu_melhor_amigo:🤝 Don't_be_rude_to_your_siblings:não_seja_mal-educado_com_seus_irmãos:🚫 Pay_attention_please:preste_atenção_por_favor:👀 Be_careful_with_the_little_kids:tenha_cuidado_com_as_crianças_pequenas:⚠️",'pri'],
+['Lição 27–28 · Palavras','🧼','shampoo:xampu:🧴 soap:sabonete:🧼 cotton_swabs:cotonetes:🦻 dental_floss:fio_dental:🦷 body:corpo:🧍 eyes:olhos:👀 feet:pés:🦶 dirty:sujo(a):🦠 clean:limpo(a):✨ to_wash:lavar:🚿 take_a_shower:tomar_banho:🚿 eco-friendly:ecológico(a):🌱 reduce:reduzir:⬇️ reuse:reutilizar:🔁 empty:vazio(a):🫙 full:cheio(a):🍶','old'],
+['Lição 27–28 · Frases','🪥',"Wash_your_hands,_please.:lave_suas_mãos,_por_favor.:🧼 Clean_your_nails,_please.:limpe_suas_unhas,_por_favor.:💅 Use_dental_floss.:use_fio_dental.:🦷 Your_face_is_dirty.:seu_rosto_está_sujo.:🙂 Use_this_soap,_please.:use_este_sabonete,_por_favor.:🧼 Your_ears_are_very_clean.:suas_orelhas_estão_muito_limpas.:👂 Wash_your_face_too.:lave_seu_rosto_também.:🚿 It's_time_to_take_a_shower!:é_hora_de_tomar_banho!:🚿 It's_time_to_brush_your_hair!:é_hora_de_escovar_o_cabelo!:💇 It's_time_to_floss_your_teeth!:é_hora_de_usar_fio_dental!:🦷 Wash_your_hair_with_shampoo.:lave_o_cabelo_com_xampu.:🧴 Wash_your_body_with_soap.:lave_o_corpo_com_sabonete.:🧼 Clean_your_ears_with_a_cotton_swab.:limpe_as_orelhas_com_um_cotonete.:👂 Reduce,_reuse,_recycle!:reduzir,_reutilizar,_reciclar!:♻️ Your_shampoo_is_eco-friendly!:seu_xampu_é_ecológico!:🌱 It_smells_good,_but_the_bottle_is_empty.:cheira_bem,_mas_a_garrafa_está_vazia.:🫙",'old']
 ];
-const ST=RAW.map(([n,e,s],i)=>({i,n,e,c:s.split(' ').map(x=>{const p=x.split(':').map(y=>y.replace(/_/g,' '));return{en:p[0],pt:p[1],em:p[2],s:i}})}));
+const ST=RAW.map(([n,e,s,fl],i)=>({i,n,e,pri:fl==='pri',old:fl==='old',c:s.split(' ').map(x=>{const p=x.split(':').map(y=>y.replace(/_/g,' '));return{en:p[0],pt:p[1],em:p[2],s:i}})}));
 const PETS=[[0,'🥚','Ovo'],[20,'🐣','Filhote'],[60,'🐥','Pintinho'],[120,'🦉','Coruja sábia'],[200,'🦄','Unicórnio']];
 const OKS=['Muito bem!','Isso aí!','Perfeito!','Arrasou!','Boa!'];
 const $=document.getElementById('app');
@@ -60,7 +64,8 @@ function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
 const lv=c=>(S.c[c.en]||{}).l||0;
 const pct=s=>s.c.filter(c=>lv(c)>=2).length/s.c.length;
-const unl=i=>i===0||pct(ST[i-1])>=.8;
+const unl=i=>ST[i].pri||ST[i].old||i===0||pct(ST[i-1])>=.8;
+const nz=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
 const reinf=()=>ST.filter(s=>unl(s.i)).flatMap(s=>s.c).filter(c=>S.c[c.en]&&S.c[c.en].bad>0&&lv(c)<2);
 function pet(){let k=0;PETS.forEach((p,i)=>{if(S.xp>=p[0])k=i});const n=PETS[k+1];return{k,e:PETS[k][1],n:PETS[k][2],pc:n?Math.round((S.xp-PETS[k][0])/(n[0]-PETS[k][0])*100):100}}
 function touch(){const t=fmt(new Date());if(S.last!==t){S.streak=S.last===fmt(new Date(Date.now()-864e5))?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak)}}
@@ -70,13 +75,15 @@ function home(){
  let h=`<div class=top><div class=pet>${p.e}</div><div><b>${esc(S.pet||'Meu bichinho')}</b><div class=sm>${p.n} · ${S.xp} pontos</div><div class=bar><i style="width:${p.pc}%"></i></div></div><div class=sk>🔥 ${sk}<span>dias</span></div></div>`;
  if(!S.pet)h+=`<div class=box>Dê um nome ao seu bichinho:<input id=nm maxlength=14><button class=b onclick="setName()">Salvar</button></div>`;
  if(S.xp>0&&(!S.bk||(new Date(t)-new Date(S.bk))/864e5>7))h+=`<div class="box warn">💾 Peça ajuda para fazer um backup em “Backup e ajustes”.</div>`;
- h+=`<h2>Etapas</h2>`;
- ST.forEach(s=>{const u=unl(s.i),pc=Math.round(pct(s)*100);h+=`<button class="st ${u?'':'lk'}" ${u?`onclick="go(${s.i})"`:'disabled'}><span class=em>${u?s.e:'🔒'}</span><span class=g><b>${s.n}</b><div class=bar><i style="width:${pc}%"></i></div></span><span>${pc}%</span></button>`});
+ const stb=s=>{const u=unl(s.i),pc=Math.round(pct(s)*100);return `<button class="st ${u?'':'lk'} ${s.pri?'pri':s.old?'old':''}" ${u?`onclick="go(${s.i})"`:'disabled'}><span class=em>${u?s.e:'🔒'}</span><span class=g><b>${s.n}</b><div class=bar><i style="width:${pc}%"></i></div></span><span>${pc}%</span></button>`};
+ h+=`<h2>⭐ Lição atual</h2><button class=b2 style="background:#e17055" onclick="goP()">▶ Praticar a Lição 29 agora</button><div style="height:8px"></div>`+ST.filter(s=>s.pri).map(stb).join('')+`<h2>📚 Lições anteriores</h2><button class=b2 style="background:#0984e3" onclick="goO()">▶ Praticar as lições 27 e 28</button><div style="height:8px"></div>`+ST.filter(s=>s.old).map(stb).join('')+`<h2>Etapas</h2>`+ST.filter(s=>!s.pri&&!s.old).map(stb).join('');
  h+=`<div class=sm style="margin:0 4px 8px">Domine 80% de uma etapa para abrir a próxima.</div>`;
  h+=`<button class=b2 ${rf?'':'disabled'} onclick="goR()">🔁 Reforço (${rf})</button><button class=lnk onclick="V='cfg';draw()">⚙️ Backup e ajustes</button>`;
  return h}
 function setName(){const v=document.getElementById('nm').value.trim();if(v){S.pet=v;save();draw()}}
 function go(i){begin(ST[i].c)}
+function goP(){begin(ST.filter(s=>s.pri).flatMap(s=>s.c))}
+function goO(){begin(ST.filter(s=>s.old).flatMap(s=>s.c))}
 function goR(){begin(reinf())}
 function begin(pool){
  const list=pool.map(c=>[c,lv(c)+Math.random()]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
@@ -101,7 +108,7 @@ function nextQ(){
 function qv(){
  const c=Q.c;
  let h=`<div class=hd><button class=lnk onclick="V='home';draw()">✖</button><div class=bar><i style="width:${Q.i/Q.list.length*100}%"></i></div></div><div class=card><div class=gl id=gl>${girl('think')}</div>`;
- if(Q.t==='ep')h+=`<div class=w>${c.en} <button class=sp onclick="say('${c.en}')">🔊</button></div><p>O que significa?</p>`;
+ if(Q.t==='ep')h+=`<div class=w>${c.en} <button class=sp onclick="say(Q.c.en)">🔊</button></div><p>O que significa?</p>`;
  else if(Q.t==='pe')h+=`<div class=w>${c.pt}</div><p>Como se diz em inglês?</p>`;
  else h+=`<div class=w>${c.pt}</div><p>Escreva em inglês:</p><input id=ty autocomplete=off autocapitalize=off spellcheck=false onkeydown="if(event.key==='Enter')chkT()"><button class=b onclick="chkT()">Verificar</button>`;
  if(Q.t!=='ty')h+=Q.opts.map((o,k)=>`<button class=op id=o${k} onclick="pick(${k})">${Q.t==='ep'?o.pt:o.en}</button>`).join('');
@@ -111,7 +118,7 @@ function pick(k){
  document.getElementById('o'+k).classList.add(ok?'ok':'no');
  if(!ok)document.getElementById('o'+Q.opts.indexOf(Q.c)).classList.add('ok');
  fin(ok)}
-function chkT(){if(Q.done)return;fin(document.getElementById('ty').value.trim().toLowerCase()===Q.c.en)}
+function chkT(){if(Q.done)return;fin(nz(document.getElementById('ty').value)===nz(Q.c.en))}
 function fin(ok){
  Q.done=true;const c=Q.c,s=S.c[c.en]||(S.c[c.en]={l:0,bad:0});
  if(ok){s.l=Math.min(3,s.l+1);S.xp++;Q.ok++}else{s.l=0;s.bad++}
