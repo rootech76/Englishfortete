@@ -34,7 +34,7 @@ input[type=text],input:not([type]){font:inherit;padding:10px;border:2px solid #c
 </style></head><body><div id="app"></div>
 <script>
 const K='enpet.v1';
-const AVISO={url:'https://script.google.com/macros/s/AKfycbzKwlscWmX_ZIy2nu2wOgM8WNHj69yRu3fmMEVItllne5RSq7KGKlkMffUZcHEGAl47/exec',token:'Rootete15'}; // URL /exec del Apps Script de avisos y su token (ver Codigos.gs)
+const AVISO={url:'https://script.google.com/macros/s/AKfycbxznlYxw5MzMY8GBP5d4ayqdUPbPHQI6GPqI896DfNGW_F1OJVWZps0yJhuFOf5pMvL/exec',token:'Rootete15'}; // URL /exec del Apps Script de avisos y su token (ver Codigos.gs)
 const RAW=[
 ['Cores','🎨','red:vermelho:🔴 blue:azul:🔵 green:verde:🟢 yellow:amarelo:🟡 orange:laranja:🟠 purple:roxo:🟣 black:preto:⚫ white:branco:⚪ brown:marrom:🟤 pink:rosa:🌸'],
 ['Números','🔢','one:um:1️⃣ two:dois:2️⃣ three:três:3️⃣ four:quatro:4️⃣ five:cinco:5️⃣ six:seis:6️⃣ seven:sete:7️⃣ eight:oito:8️⃣ nine:nove:9️⃣ ten:dez:🔟'],
@@ -132,6 +132,11 @@ let pt;
 function cnt(ok){const t=fmt(new Date());if(S.day.d!==t)S.day={d:t,n:0,ok:0};S.day.n++;if(ok)S.day.ok++;clearTimeout(pt);pt=setTimeout(ping,4000)}
 function ping(){if(!AVISO.url||!S.day.d)return;try{fetch(AVISO.url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:AVISO.token,d:S.day.d,n:S.day.n,ok:S.day.ok,xp:S.xp,sk:S.streak})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ping()});
+function testAviso(){
+ const o=document.getElementById('ta');
+ if(!AVISO.url){o.textContent='❌ Falta a URL do aviso no index.html (AVISO.url).';return}
+ o.textContent='Testando…';
+ fetch(AVISO.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:AVISO.token,t:1})}).then(r=>r.text()).then(t=>{o.textContent=t==='ok'?'✅ Funcionou! O aviso chega ao script.':t==='no'?'❌ O script respondeu “no”: a senha (token) é diferente ou o script ainda é a versão antiga (falta Nova versão).':'❌ Resposta inesperada. Confira se a implantação é “Qualquer pessoa”.'}).catch(()=>{o.textContent='❌ Não conseguiu conectar. Verifique a internet, a URL /exec e se a implantação é “Qualquer pessoa”.'})}
 function nx(){Q.i++;nextQ()}
 function endv(){
  const n=Q.list.length,st=Q.ok/n>=.8?'⭐⭐⭐':Q.ok/n>=.5?'⭐⭐':'⭐';
@@ -141,7 +146,7 @@ function endv(){
  if(p.k>Q.pk)h+=`<p>✨ ${esc(S.pet||'Seu bichinho')} evoluiu para <b>${p.n}</b>!</p>`;
  return h+`<button class=b onclick="V='home';draw()">Continuar</button></div>`}
 function cfg(){
- return `<div class=hd><button class=lnk onclick="V='home';draw()">← Voltar</button></div><div class=box><b>💾 Backup</b><p class=sm>Último backup: ${S.bk||'nunca'}. Guarde o arquivo no Google Drive dos pais, num pen drive ou envie por e-mail.</p><button class=b onclick="exp()">Salvar backup</button><p><label class=sm>Restaurar backup:<br><input type=file accept=".json" onchange="imp(event)"></label></p></div><div class=box><b>🗑️ Apagar progresso</b><br><button class=b style="background:#d63031" onclick="rst()">Apagar tudo</button></div><div class=box><b>👪 Avisos</b><p class=sm>${AVISO.url?'Mamãe e papai recebem um aviso se você não praticar no dia.':'Avisos para os pais ainda não configurados.'}</p></div><div class=box><b>📲 Instalar</b><p class=sm>No Chrome, use o ícone de instalar na barra de endereço, ou menu ⋮ → “Instalar English da Tete”.</p></div>`}
+ return `<div class=hd><button class=lnk onclick="V='home';draw()">← Voltar</button></div><div class=box><b>💾 Backup</b><p class=sm>Último backup: ${S.bk||'nunca'}. Guarde o arquivo no Google Drive dos pais, num pen drive ou envie por e-mail.</p><button class=b onclick="exp()">Salvar backup</button><p><label class=sm>Restaurar backup:<br><input type=file accept=".json" onchange="imp(event)"></label></p></div><div class=box><b>🗑️ Apagar progresso</b><br><button class=b style="background:#d63031" onclick="rst()">Apagar tudo</button></div><div class=box><b>👪 Avisos</b><p class=sm>${AVISO.url?'Mamãe e papai recebem um aviso se você não praticar no dia.':'Avisos para os pais ainda não configurados.'}</p><button class=b onclick="testAviso()">Testar aviso</button><p id=ta class=sm></p></div><div class=box><b>📲 Instalar</b><p class=sm>No Chrome, use o ícone de instalar na barra de endereço, ou menu ⋮ → “Instalar English da Tete”.</p></div>`}
 function exp(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-da-tete-backup-'+fmt(new Date())+'.json';a.click();S.bk=fmt(new Date());save();draw()}
 function imp(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d||typeof d.c!=='object')throw 0;S=Object.assign(def(),d);save();V='home';draw();alert('Backup restaurado!')}).catch(()=>alert('Arquivo inválido.'))}
 function rst(){if(confirm('Apagar todo o progresso?')){S=def();save();V='home';draw()}}
