@@ -30,6 +30,11 @@ input[type=text],input:not([type]){font:inherit;padding:10px;border:2px solid #c
 .op.ok{background:#55efc4;border-color:#00b894}.op.no{background:#fab1a0;border-color:#d63031}
 .f{margin-top:12px;padding:12px;border-radius:14px;font-size:18px}.f.ok{background:#dffcf0}.f.no{background:#ffe3dc}
 .end{text-align:center}.end .big{font-size:96px}
+.arena{position:relative;height:min(58vh,440px);margin-top:8px;border-radius:16px;overflow:hidden;background:linear-gradient(#0b0f2f,#2d1b69)}
+.arena:after{content:'🌍🌍🌍🌍🌍🌍🌍🌍';position:absolute;left:0;right:0;bottom:0;height:34px;line-height:34px;font-size:24px;text-align:center;white-space:nowrap;overflow:hidden;background:#1b7a3d66}
+.al{position:absolute;top:0;left:0;text-align:center;will-change:transform}.alx{font-size:36px}
+.alw{display:inline-block;background:#fff;color:#2d2a4a;border-radius:10px;padding:3px 9px;font-weight:700;font-size:18px}
+.gtop{flex:1;font-weight:700}#gi{margin-top:8px;font-size:22px;text-align:center}.xp{font-size:34px;font-weight:800;color:#e17055}
 .gl{display:flex;justify-content:center}.gl svg{max-width:60%;height:auto;animation:pop .4s}@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
 </style></head><body><div id="app"></div>
 <script>
@@ -47,20 +52,23 @@ const RAW=[
 ['Roupas','👕','shirt:camiseta:👕 pants:calça:👖 dress:vestido:👗 shoes:sapatos:👟 hat:chapéu:🎩 socks:meias:🧦 jacket:casaco:🧥 glasses:óculos:👓 gloves:luvas:🧤 scarf:cachecol:🧣'],
 ['Verbos','🏃','eat:comer:🍽️ drink:beber:🥤 sleep:dormir:😴 run:correr:🏃 walk:andar:🚶 read:ler:📖 write:escrever:✍️ play:brincar:🎮 sing:cantar:🎤 swim:nadar:🏊'],
 ['Frases básicas','💬','hello:olá:👋 goodbye:tchau:🙋 please:por_favor:🙏 thank_you:obrigado:😊 sorry:desculpa:😔 yes:sim:✅ no:não:❌ good_morning:bom_dia:🌅 good_night:boa_noite:🌙 how_are_you:como_vai_você:🤗'],
+['Dias da semana','📅','monday:segunda-feira:1️⃣ tuesday:terça-feira:2️⃣ wednesday:quarta-feira:3️⃣ thursday:quinta-feira:4️⃣ friday:sexta-feira:5️⃣ saturday:sábado:🎉 sunday:domingo:😴'],
+['Meses','🗓️','january:janeiro:❄️ february:fevereiro:💌 march:março:🌷 april:abril:🌧️ may:maio:🌸 june:junho:☀️ july:julho:🏖️ august:agosto:🌞 september:setembro:🍂 october:outubro:🎃 november:novembro:🍁 december:dezembro:🎄'],
 ['Lição 29 · Palavras','🌟','sweet:doce_(gentil):🍬 careful:cuidadoso(a):⚠️ selfish:egoísta:😤 polite:educado(a):🙂 rude:mal-educado(a):😠 helpful:prestativo(a):🤝 siblings:irmãos:👫 best_friends:melhores_amigos:👭 little_kids:crianças_pequenas:🧒 to_help:ajudar:🙋 to_share:compartilhar:🤲 to_clean:limpar:🧹 to_recycle:reciclar:♻️ plastic:plástico:🧴 metal:metal:🔩 glass:vidro:🥛 paper:papel:📄 nails:unhas:💅 face:rosto:🙂 teeth:dentes:🦷','pri'],
 ['Lição 29 · Frases','💬',"I'm_so_sorry:sinto_muito:😔 Excuse_me:com_licença:🙋 My_pleasure:foi_um_prazer:😊 Thanks:obrigado(a):🙏 That's_OK:tudo_bem:👍 No_problem:sem_problema:👌 Help_your_teacher:ajude_sua_professora:🙋 Don't_be_selfish:não_seja_egoísta:🚫 Share_your_colored_pencils:compartilhe_seus_lápis_de_cor:✏️ Be_helpful_to_your_best_friend:seja_prestativo_com_seu_melhor_amigo:🤝 Don't_be_rude_to_your_siblings:não_seja_mal-educado_com_seus_irmãos:🚫 Pay_attention_please:preste_atenção_por_favor:👀 Be_careful_with_the_little_kids:tenha_cuidado_com_as_crianças_pequenas:⚠️",'pri'],
 ['Lição 27–28 · Palavras','🧼','shampoo:xampu:🧴 soap:sabonete:🧼 cotton_swabs:cotonetes:🦻 dental_floss:fio_dental:🦷 body:corpo:🧍 eyes:olhos:👀 feet:pés:🦶 dirty:sujo(a):🦠 clean:limpo(a):✨ to_wash:lavar:🚿 take_a_shower:tomar_banho:🚿 eco-friendly:ecológico(a):🌱 reduce:reduzir:⬇️ reuse:reutilizar:🔁 empty:vazio(a):🫙 full:cheio(a):🍶','old'],
 ['Lição 27–28 · Frases','🪥',"Wash_your_hands,_please.:lave_suas_mãos,_por_favor.:🧼 Clean_your_nails,_please.:limpe_suas_unhas,_por_favor.:💅 Use_dental_floss.:use_fio_dental.:🦷 Your_face_is_dirty.:seu_rosto_está_sujo.:🙂 Use_this_soap,_please.:use_este_sabonete,_por_favor.:🧼 Your_ears_are_very_clean.:suas_orelhas_estão_muito_limpas.:👂 Wash_your_face_too.:lave_seu_rosto_também.:🚿 It's_time_to_take_a_shower!:é_hora_de_tomar_banho!:🚿 It's_time_to_brush_your_hair!:é_hora_de_escovar_o_cabelo!:💇 It's_time_to_floss_your_teeth!:é_hora_de_usar_fio_dental!:🦷 Wash_your_hair_with_shampoo.:lave_o_cabelo_com_xampu.:🧴 Wash_your_body_with_soap.:lave_o_corpo_com_sabonete.:🧼 Clean_your_ears_with_a_cotton_swab.:limpe_as_orelhas_com_um_cotonete.:👂 Reduce,_reuse,_recycle!:reduzir,_reutilizar,_reciclar!:♻️ Your_shampoo_is_eco-friendly!:seu_xampu_é_ecológico!:🌱 It_smells_good,_but_the_bottle_is_empty.:cheira_bem,_mas_a_garrafa_está_vazia.:🫙",'old']
 ];
 const ST=RAW.map(([n,e,s,fl],i)=>({i,n,e,pri:fl==='pri',old:fl==='old',c:s.split(' ').map(x=>{const p=x.split(':').map(y=>y.replace(/_/g,' '));return{en:p[0],pt:p[1],em:p[2],s:i}})}));
-const PETS=[[0,'🥚','Ovo'],[20,'🐣','Filhote'],[60,'🐥','Pintinho'],[120,'🦉','Coruja sábia'],[200,'🦄','Unicórnio']];
+const PETS=[[0,'🥚','Ovo'],[200,'🐣','Filhote'],[600,'🐥','Pintinho'],[1200,'🦉','Coruja sábia'],[2000,'🦄','Unicórnio']];
 const OKS=['Muito bem!','Isso aí!','Perfeito!','Arrasou!','Boa!'];
 const $=document.getElementById('app');
-const def=()=>({pet:'',xp:0,streak:0,best:0,last:'',bk:'',c:{},day:{d:'',n:0,ok:0}});
+const def=()=>({pet:'',xp:0,streak:0,best:0,last:'',bk:'',c:{},day:{d:'',n:0,ok:0},lt:-1,rn:0});
 const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sh=a=>a.sort(()=>Math.random()-.5);
 let S=load(),V='home',Q=null;
+if(!S.xv){S.xp*=10;S.xv=1;save()} // XP agora vale 10 por acerto
 function load(){try{return Object.assign(def(),JSON.parse(localStorage.getItem(K)))}catch(e){return def()}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
@@ -71,27 +79,43 @@ const nz=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').repla
 const reinf=()=>ST.filter(s=>unl(s.i)).flatMap(s=>s.c).filter(c=>S.c[c.en]&&S.c[c.en].bad>0&&lv(c)<2);
 function pet(){let k=0;PETS.forEach((p,i)=>{if(S.xp>=p[0])k=i});const n=PETS[k+1];return{k,e:PETS[k][1],n:PETS[k][2],pc:n?Math.round((S.xp-PETS[k][0])/(n[0]-PETS[k][0])*100):100}}
 function touch(){const t=fmt(new Date());if(S.last!==t){S.streak=S.last===fmt(new Date(Date.now()-864e5))?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak)}}
-function draw(){$.innerHTML=V==='home'?home():V==='q'?qv():V==='end'?endv():cfg();window.scrollTo(0,0)}
+function draw(){const m={home,q:qv,end:endv,intro:introv,prog,game:gamev};$.innerHTML=(m[V]||cfg)();window.scrollTo(0,0)}
+const lvl=()=>Math.floor(Math.sqrt(S.xp/50))+1;
+const lvPct=()=>{const l=lvl(),a=50*(l-1)*(l-1),b=50*l*l;return Math.round((S.xp-a)/(b-a)*100)};
 function home(){
- const p=pet(),t=fmt(new Date()),y=fmt(new Date(Date.now()-864e5)),sk=(S.last===t||S.last===y)?S.streak:0,rf=reinf().length;
- let h=`<div class=top><div class=pet>${p.e}</div><div><b>${esc(S.pet||'Meu bichinho')}</b><div class=sm>${p.n} · ${S.xp} pontos</div><div class=bar><i style="width:${p.pc}%"></i></div></div><div class=sk>🔥 ${sk}<span>dias</span></div></div>`;
+ const p=pet(),t=fmt(new Date()),y=fmt(new Date(Date.now()-864e5)),sk=(S.last===t||S.last===y)?S.streak:0;
+ let h=`<div class=top><div class=pet>${p.e}</div><div><b>${esc(S.pet||'Meu bichinho')}</b><div class=sm>Nível ${lvl()} · ${S.xp} XP · ${p.n}</div><div class=bar><i style="width:${lvPct()}%"></i></div></div><div class=sk>🔥 ${sk}<span>dias</span></div></div>`;
  if(!S.pet)h+=`<div class=box>Dê um nome ao seu bichinho:<input id=nm maxlength=14><button class=b onclick="setName()">Salvar</button></div>`;
  if(S.xp>0&&(!S.bk||(new Date(t)-new Date(S.bk))/864e5>7))h+=`<div class="box warn">💾 Peça ajuda para fazer um backup em “Backup e ajustes”.</div>`;
- const stb=s=>{const u=unl(s.i),pc=Math.round(pct(s)*100);return `<button class="st ${u?'':'lk'} ${s.pri?'pri':s.old?'old':''}" ${u?`onclick="go(${s.i})"`:'disabled'}><span class=em>${u?s.e:'🔒'}</span><span class=g><b>${s.n}</b><div class=bar><i style="width:${pc}%"></i></div></span><span>${pc}%</span></button>`};
- h+=`<h2>⭐ Lição atual</h2><button class=b2 style="background:#e17055" onclick="goP()">▶ Praticar a Lição 29 agora</button><div style="height:8px"></div>`+ST.filter(s=>s.pri).map(stb).join('')+`<h2>📚 Lições anteriores</h2><button class=b2 style="background:#0984e3" onclick="goO()">▶ Praticar as lições 27 e 28</button><div style="height:8px"></div>`+ST.filter(s=>s.old).map(stb).join('')+`<h2>Etapas</h2>`+ST.filter(s=>!s.pri&&!s.old).map(stb).join('');
- h+=`<div class=sm style="margin:0 4px 8px">Domine 80% de uma etapa para abrir a próxima.</div>`;
- h+=`<button class=b2 ${rf?'':'disabled'} onclick="goR()">🔁 Reforço (${rf})</button><button class=lnk onclick="V='cfg';draw()">⚙️ Backup e ajustes</button>`;
- return h}
+ return h+`<button class=b2 style="font-size:24px;padding:20px;margin-top:16px;background:#6c5ce7" onclick="startRound()">▶ Iniciar lição</button><div class=sm style="text-align:center;margin-top:6px">${(S.rn||0)%4===3?'Próxima: 👾 rodada bônus, Invasão alienígena!':'Rodada de 20 perguntas'}</div><button class=lnk onclick="V='prog';draw()">📊 Meu progresso</button><button class=lnk onclick="V='cfg';draw()">⚙️ Backup e ajustes</button>`}
+function prog(){return `<div class=hd><button class=lnk onclick="V='home';draw()">← Voltar</button></div><h2>📊 Meu progresso</h2>`+ST.map(s=>{const u=unl(s.i),pc=Math.round(pct(s)*100);return `<div class="st ${u?'':'lk'} ${s.pri?'pri':s.old?'old':''}"><span class=em>${u?s.e:'🔒'}</span><span class=g><b>${s.n}</b><div class=bar><i style="width:${pc}%"></i></div></span><span>${pc}%</span></div>`}).join('')+`<div class=sm style="margin:4px">Domine 80% de um tema para abrir o próximo.</div>`}
+function pickTheme(){
+ const w=ST.filter(s=>unl(s.i)).map(s=>[s,(s.pri?4:s.old?2:1)*(1.6-pct(s))*(s.i===S.lt?0.3:1)]);
+ let r=w.reduce((a,x)=>a+x[1],0)*Math.random();
+ for(const x of w){r-=x[1];if(r<=0)return x[0]}return w[0][0]}
+function startRound(){
+ S.rn=(S.rn||0)+1;
+ if(S.rn%4===0&&gpool().length>=6){Q={introGame:1}}
+ else{const t=pickTheme();S.lt=t.i;Q={intro:t}}
+ save();V='intro';draw()}
+const revPool=t=>reinf().filter(c=>c.s!==t.i);
+function introv(){
+ if(Q.introGame)return `<div class="card end"><div class=big>👾</div><h2>Rodada bônus: Invasão alienígena!</h2><p>Aliens com palavras vão descer. Digite a tradução (inglês ↔ português) e aperte <b>Enter</b> antes que cheguem à Terra. Você tem 3 vidas ❤️. Quanto mais você acerta, mais rápido eles vêm!</p><button class=b onclick="launch()">Começar!</button><button class=lnk onclick="V='home';draw()">Voltar</button></div>`;
+ const t=Q.intro,rv=Math.min(4,revPool(t).length);
+ return `<div class="card end"><div class=gl>${girl('think')}</div><p>Nesta rodada você vai aprender:</p><div class=big style="font-size:64px">${t.e}</div><div class=w>${esc(t.n)}</div><p class=sm>${t.c.length} palavras${rv?` + revisão de ${rv} que você errou`:''}</p><button class=b onclick="launch()">Começar!</button><button class=lnk onclick="V='home';draw()">Voltar</button></div>`}
+function launch(){if(Q.introGame)startGame();else begin(Q.intro.c,revPool(Q.intro))}
 function setName(){const v=document.getElementById('nm').value.trim();if(v){S.pet=v;save();draw()}}
 function go(i){begin(ST[i].c)}
 function goP(){begin(ST.filter(s=>s.pri).flatMap(s=>s.c))}
 function goO(){begin(ST.filter(s=>s.old).flatMap(s=>s.c))}
 function goR(){begin(reinf())}
-function begin(pool){
+function begin(pool,rv=[]){
+ rv=sh(rv.slice()).slice(0,4);
  const base=pool.map(c=>[c,lv(c)+Math.random()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
- const n=Math.min(NQ,base.length*2);let list=base.slice(0,n);
+ const n=Math.min(NQ-rv.length,base.length*2);let list=base.slice(0,n);
  if(n>base.length){const r=sh(base.slice());if(r[0]===list[list.length-1])r.push(r.shift());list=list.concat(r.slice(0,n-base.length))}
- Q={list,i:0,ok:0,ub:ST.map(s=>unl(s.i)),pk:pet().k};nextQ()}
+ rv.forEach(c=>list.splice(Math.floor(Math.random()*(list.length+1)),0,c));
+ Q={list,i:0,ok:0,xp:0,cb:0,ub:ST.map(s=>unl(s.i)),pk:pet().k,lv:lvl()};nextQ()}
 function girl(m){
  const hr='#2b2118',sk='#f3cfae',lp='#b8323a';
  const eye=(x,dx,dy)=>`<path d="M${x-11} 110 Q${x} 99 ${x+11} 110 Q${x} 118 ${x-11} 110Z" fill="#fff" stroke="${hr}" stroke-width="2"/><circle cx="${x+dx}" cy="${110+dy}" r="5" fill="#3a2a1e"/><circle cx="${x+dx+1.5}" cy="${108.5+dy}" r="1.6" fill="#fff"/>`;
@@ -111,7 +135,7 @@ function dist(c,f){
   .sort((a,b)=>a[1]-b[1]).forEach(y=>{const d=disp(y[0][f]);if(out.length<3&&!seen[d]){seen[d]=1;out.push(y[0])}});
  return out}
 function nextQ(){
- if(Q.i>=Q.list.length){V='end';draw();return}
+ if(Q.i>=Q.list.length){finish();V='end';draw();return}
  const c=Q.list[Q.i],l=lv(c),r=Math.random();
  Q.c=c;Q.done=false;Q.t=l>=2&&r<.6?'ty':(l>=1&&r<.5?'pe':'ep');
  Q.opts=Q.t==='ty'?null:sh([c,...dist(c,Q.t==='ep'?'pt':'en')]);
@@ -131,14 +155,63 @@ function pick(k){
  if(!ok)document.getElementById('o'+Q.opts.indexOf(Q.c)).classList.add('ok');
  fin(ok)}
 function chkT(){if(Q.done)return;fin(nz(document.getElementById('ty').value)===nz(Q.c.en))}
+function mark(c,ok){const s=S.c[c.en]||(S.c[c.en]={l:0,bad:0});if(ok)s.l=Math.min(3,s.l+1);else{s.l=0;s.bad++}touch();cnt(ok);save()}
+function addXp(n){S.xp+=n;if(Q)Q.xp=(Q.xp||0)+n;save()}
 function fin(ok){
- Q.done=true;const c=Q.c,s=S.c[c.en]||(S.c[c.en]={l:0,bad:0});
- if(ok){s.l=Math.min(3,s.l+1);S.xp++;Q.ok++}else{s.l=0;s.bad++}
- touch();cnt(ok);save();if(Q.t!=='ep')say(c.en);
+ Q.done=true;const c=Q.c;mark(c,ok);let g=0,cm='';
+ if(ok){Q.ok++;Q.cb++;g=10;if(Q.cb%5===0){g+=20;cm=' 🔥 Combo!'}}else Q.cb=0;
+ if(g)addXp(g);
+ if(Q.t!=='ep')say(c.en);
  const gl=document.getElementById('gl');if(gl)gl.innerHTML=girl(ok?'happy':'sad');
  const fb=document.getElementById('fb'),p=pet().e;
- if(ok){fb.innerHTML=`<div class="f ok">${p} ${OKS[Math.floor(Math.random()*OKS.length)]}</div>`;setTimeout(nx,900)}
- else fb.innerHTML=`<div class="f no">😢 Quase! <b>${c.en}</b> = ${c.pt}<br><button class=b onclick="nx()">Continuar</button></div>`}
+ if(ok){fb.innerHTML=`<div class="f ok">${p} ${OKS[Math.floor(Math.random()*OKS.length)]} <b>+${g} XP</b>${cm}</div>`;setTimeout(nx,900)}
+ else fb.innerHTML=`<div class="f no">😢 Quase! <b>${disp(c.en)}</b> = ${disp(c.pt)}<br><button class=b onclick="nx()">Continuar</button></div>`}
+function finish(win=true){
+ const n=Q.list.length,r=Q.ok/n,L=[];let b=0;
+ if(win){b+=50;L.push(Q.game?'Terra salva! +50':'Rodada completa +50')}
+ if(r>=.9){b+=30;L.push('Quase perfeita +30')}
+ if(!S.day.r&&S.day.d===fmt(new Date())){b+=20;L.push('Primeira rodada do dia +20')}
+ S.day.r=(S.day.r||0)+1;if(b)addXp(b);Q.bl=L;save()}
+const ak=t=>t.replace(/\s*\([^)]*\)/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+let G=null;
+const gpool=()=>ST.filter(s=>unl(s.i)).flatMap(s=>s.c).filter(c=>!/\s/.test(c.en)&&c.en.length<=13);
+function startGame(){
+ Q={game:1,list:[],ok:0,xp:0,cb:0,lv:lvl(),pk:pet().k,ub:ST.map(s=>unl(s.i))};
+ G={total:20,spawned:0,kills:0,lives:3,m:1,al:[],nx:.5,cb:0,run:true,pool:gpool(),recent:[]};
+ V='game';draw();
+ const ar=document.getElementById('arena');G.H=ar.clientHeight;G.W=ar.clientWidth;G.last=performance.now();
+ document.getElementById('gi').focus();gHud();G.raf=requestAnimationFrame(tick)}
+function gamev(){return `<div class=hd><button class=lnk onclick="quitGame()">✖</button><div class=gtop id=gs></div></div><div id=arena class=arena></div><input id=gi autocomplete=off autocapitalize=off spellcheck=false placeholder="Digite a tradução e aperte Enter" onkeydown="if(event.key==='Enter')shoot()"><div id=gm class=sm style="min-height:22px;margin-top:6px"></div>`}
+function gHud(){document.getElementById('gs').textContent='🌍'+'❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives)+' · 👾 '+G.kills+'/'+G.total+' · ⭐ '+Q.xp}
+function gMsg(t){const m=document.getElementById('gm');if(m)m.textContent=t}
+function spawn(){
+ const base=sh(G.pool.slice()).sort((a,b)=>lv(a)-lv(b)).slice(0,Math.max(8,Math.ceil(G.pool.length/2)));
+ const c=base.find(x=>!G.recent.includes(x.en)&&!G.al.some(a=>a.c.en===x.en))||base[0];
+ G.recent.push(c.en);if(G.recent.length>6)G.recent.shift();
+ const d=Math.random()<.5?'en':'pt',el=document.createElement('div');
+ el.className='al';el.innerHTML=`<div class=alw>${esc(disp(c[d]))}</div><div class=alx>👾</div>`;
+ document.getElementById('arena').appendChild(el);
+ const w=el.offsetWidth||90;
+ G.al.push({c,ans:ak(d==='en'?c.pt:c.en),x:Math.random()*Math.max(1,G.W-w-4)+2,y:-70,el});G.spawned++}
+function tick(now){
+ if(!G||!G.run)return;
+ const dt=Math.min(.1,(now-G.last)/1000);G.last=now;
+ const v=G.H/14*G.m;G.nx-=dt;
+ if(G.nx<=0&&G.spawned<G.total&&G.al.length<5){spawn();G.nx=Math.max(1.4,3.4/G.m)}
+ for(const a of G.al.slice()){a.y+=v*dt;a.el.style.transform=`translate(${a.x}px,${a.y}px)`;if(a.y>G.H-90)hit(a)}
+ if(G.lives<=0)return endGame(false);
+ if(G.spawned>=G.total&&!G.al.length)return endGame(true);
+ G.raf=requestAnimationFrame(tick)}
+function boom(a){G.al.splice(G.al.indexOf(a),1);a.el.querySelector('.alx').textContent='💥';setTimeout(()=>a.el.remove(),300)}
+function hit(a){boom(a);G.lives--;G.m=Math.max(.75,G.m*.85);G.cb=0;mark(a.c,false);gMsg('💥 Era: '+disp(a.c.en)+' = '+disp(a.c.pt));gHud()}
+function shoot(){
+ const i=document.getElementById('gi'),v=ak(i.value);i.value='';if(!v)return;
+ const a=G.al.filter(x=>x.ans===v).sort((x,y)=>y.y-x.y)[0];
+ if(!a){gMsg('Tente de novo!');return}
+ boom(a);mark(a.c,true);G.kills++;G.cb++;const g=G.cb%5===0?30:10;addXp(g);
+ G.m=Math.min(2.2,G.m*1.04);say(a.c.en);gMsg('✅ '+disp(a.c.en)+' = '+disp(a.c.pt)+' +'+g+' XP'+(g>10?' 🔥':''));gHud()}
+function endGame(win){G.run=false;cancelAnimationFrame(G.raf);Q.ok=G.kills;Q.list=new Array(G.total);finish(win);V='end';draw()}
+function quitGame(){if(G){G.run=false;cancelAnimationFrame(G.raf)}V='home';draw()}
 let pt;
 function cnt(ok){const t=fmt(new Date());if(S.day.d!==t)S.day={d:t,n:0,ok:0};S.day.n++;if(ok)S.day.ok++;clearTimeout(pt);pt=setTimeout(ping,4000)}
 function ping(){if(!AVISO.url||!S.day.d)return;try{fetch(AVISO.url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:AVISO.token,d:S.day.d,n:S.day.n,ok:S.day.ok,xp:S.xp,sk:S.streak})}).catch(()=>{})}catch(e){}}
@@ -151,9 +224,10 @@ function testAviso(){
 function nx(){Q.i++;nextQ()}
 function endv(){
  const n=Q.list.length,st=Q.ok/n>=.8?'⭐⭐⭐':Q.ok/n>=.5?'⭐⭐':'⭐';
- const nu=ST.filter(s=>unl(s.i)&&!Q.ub[s.i]),p=pet();
- let h=`<div class="end card"><div class=gl>${girl(Q.ok/n>=.5?'happy':'think')}</div><h2>${st}</h2><p>Você acertou ${Q.ok} de ${n}!</p>`;
- if(nu.length)h+=`<p>🎉 Nova etapa aberta: <b>${nu[0].n}</b></p>`;
+ const nu=ST.filter(s=>unl(s.i)&&!Q.ub[s.i]),p=pet(),l=lvl();
+ let h=`<div class="end card"><div class=gl>${girl(Q.ok/n>=.5?'happy':'think')}</div>${Q.game?'<h3>👾 Invasão alienígena</h3>':''}<h2>${st}</h2><p>Você acertou ${Q.ok} de ${n}!</p><div class=xp>+${Q.xp} XP</div><div class=sm>${(Q.bl||[]).join('<br>')}</div>`;
+ if(l>Q.lv)h+=`<p>🎉 Você subiu para o <b>nível ${l}</b>!</p>`;
+ if(nu.length)h+=`<p>🎉 Novo tema aberto: <b>${nu[0].n}</b></p>`;
  if(p.k>Q.pk)h+=`<p>✨ ${esc(S.pet||'Seu bichinho')} evoluiu para <b>${p.n}</b>!</p>`;
  return h+`<button class=b onclick="V='home';draw()">Continuar</button></div>`}
 function cfg(){
