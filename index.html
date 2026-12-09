@@ -26,7 +26,7 @@ input[type=text],input:not([type]){font:inherit;padding:10px;border:2px solid #c
 .hd{display:flex;align-items:center;gap:8px}
 .card{background:#fff;border-radius:20px;padding:18px;margin-top:10px;text-align:center;box-shadow:0 2px 8px #0001}
 .big{font-size:84px}.w{font-size:34px;font-weight:800}.sp{background:none;border:0;font-size:28px}
-.op{display:block;width:100%;font-size:20px;padding:14px;margin-top:8px;background:#f4f1ff;border:2px solid #cfc8f5;border-radius:14px;color:inherit}
+.ops{display:grid;gap:8px;grid-auto-rows:1fr;margin-top:10px}.op{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;font-size:20px;padding:12px;background:#f4f1ff;border:2px solid #cfc8f5;border-radius:14px;color:inherit}
 .op.ok{background:#55efc4;border-color:#00b894}.op.no{background:#fab1a0;border-color:#d63031}
 .f{margin-top:12px;padding:12px;border-radius:14px;font-size:18px}.f.ok{background:#dffcf0}.f.no{background:#ffe3dc}
 .end{text-align:center}.end .big{font-size:96px}
@@ -34,7 +34,8 @@ input[type=text],input:not([type]){font:inherit;padding:10px;border:2px solid #c
 </style></head><body><div id="app"></div>
 <script>
 const K='enpet.v1';
-const AVISO={url:'https://script.google.com/macros/s/AKfycbwaJo4ry2t-vwpatYJiGZlN5mfYD5zIfsMeWex4bYX3DIPQgECbtbB_SgexdtWqEcnn/exec',token:'Rootete15'}; // URL /exec del Apps Script de avisos y su token (ver Codigos.gs)
+const NQ=20; // perguntas por rodada
+const AVISO={url:'https://script.google.com/macros/s/AKfycbygfoCt94jw17XJshBStLaDpmyi1BqZ7hxj1I7z0dnSCf0eviAWuWuu2JEqnLVrVh4/exec',token:'Rootete15'}; // URL /exec del Apps Script de avisos y su token (ver Codigos.gs)
 const RAW=[
 ['Cores','🎨','red:vermelho:🔴 blue:azul:🔵 green:verde:🟢 yellow:amarelo:🟡 orange:laranja:🟠 purple:roxo:🟣 black:preto:⚫ white:branco:⚪ brown:marrom:🟤 pink:rosa:🌸'],
 ['Números','🔢','one:um:1️⃣ two:dois:2️⃣ three:três:3️⃣ four:quatro:4️⃣ five:cinco:5️⃣ six:seis:6️⃣ seven:sete:7️⃣ eight:oito:8️⃣ nine:nove:9️⃣ ten:dez:🔟'],
@@ -87,7 +88,9 @@ function goP(){begin(ST.filter(s=>s.pri).flatMap(s=>s.c))}
 function goO(){begin(ST.filter(s=>s.old).flatMap(s=>s.c))}
 function goR(){begin(reinf())}
 function begin(pool){
- const list=pool.map(c=>[c,lv(c)+Math.random()]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
+ const base=pool.map(c=>[c,lv(c)+Math.random()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+ const n=Math.min(NQ,base.length*2);let list=base.slice(0,n);
+ if(n>base.length){const r=sh(base.slice());if(r[0]===list[list.length-1])r.push(r.shift());list=list.concat(r.slice(0,n-base.length))}
  Q={list,i:0,ok:0,ub:ST.map(s=>unl(s.i)),pk:pet().k};nextQ()}
 function girl(m){
  const hr='#2b2118',sk='#f3cfae',lp='#b8323a';
@@ -99,20 +102,28 @@ function girl(m){
  else if(m==='sad'){e=eye(78,0,2)+eye(122,0,2);b=br('M66 95 Q78 93 90 86')+br('M110 86 Q122 93 134 95');mo=`<path d="M88 142 Q100 129 112 142" fill="none" stroke="${lp}" stroke-width="3.5" stroke-linecap="round"/>`;x='<path d="M72 120 Q67 130 72 135 Q78 130 72 120Z" fill="#7fd4ff"/>'}
  else{e=eye(78,4,-3)+eye(122,4,-3);b=br('M66 94 Q78 88 90 93')+br('M110 85 Q122 77 134 87');mo=`<path d="M90 136 Q100 131 113 137" fill="none" stroke="${lp}" stroke-width="3.5" stroke-linecap="round"/>`;x='<circle cx="170" cy="40" r="20" fill="#fff" stroke="#6c5ce7" stroke-width="3"/><text x="170" y="49" text-anchor="middle" font-size="26" font-weight="700" fill="#6c5ce7">?</text><circle cx="152" cy="66" r="4" fill="#6c5ce7"/><circle cx="145" cy="78" r="2.5" fill="#6c5ce7"/>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="170" height="187" role="img" aria-label="Menina"><path d="M36 108 Q36 28 100 26 Q164 28 164 108 L164 152 Q152 162 140 150 L60 150 Q48 162 36 152Z" fill="${hr}"/><rect x="86" y="140" width="28" height="36" rx="10" fill="${sk}"/><path d="M30 220 Q32 168 78 162 Q100 178 122 162 Q168 168 170 220Z" fill="#4ecdc4"/><ellipse cx="100" cy="104" rx="52" ry="56" fill="${sk}"/><path d="M46 98 Q44 36 100 34 Q156 36 154 98 Q152 74 100 78 Q48 74 46 98Z" fill="${hr}"/>${b}${e}<path d="M98 121 Q100 124 102 121" fill="none" stroke="#c99a76" stroke-width="2" stroke-linecap="round"/>${mo}${x}</svg>`}
+const disp=t=>{t=t.replace(/\s*\([^)]*\)/g,'').replace(/[.,!?]/g,'').trim();return t.charAt(0).toUpperCase()+t.slice(1)};
+const fsz=t=>t.length>40?'20px':t.length>24?'26px':'34px';
+function dist(c,f){
+ const ok=disp(c[f]),L=ok.length,seen={[ok]:1},out=[];
+ ST.filter(x=>unl(x.i)||x.i===c.s).flatMap(x=>x.c).filter(x=>x!==c)
+  .map(x=>[x,Math.abs(disp(x[f]).length-L)+(x.s===c.s?0:6)+Math.random()*2])
+  .sort((a,b)=>a[1]-b[1]).forEach(y=>{const d=disp(y[0][f]);if(out.length<3&&!seen[d]){seen[d]=1;out.push(y[0])}});
+ return out}
 function nextQ(){
  if(Q.i>=Q.list.length){V='end';draw();return}
  const c=Q.list[Q.i],l=lv(c),r=Math.random();
  Q.c=c;Q.done=false;Q.t=l>=2&&r<.6?'ty':(l>=1&&r<.5?'pe':'ep');
- Q.opts=Q.t==='ty'?null:sh([c,...sh(ST[c.s].c.filter(x=>x!==c)).slice(0,3)]);
+ Q.opts=Q.t==='ty'?null:sh([c,...dist(c,Q.t==='ep'?'pt':'en')]);
  V='q';draw();if(Q.t==='ep')say(c.en);
  if(Q.t==='ty')document.getElementById('ty').focus()}
 function qv(){
  const c=Q.c;
  let h=`<div class=hd><button class=lnk onclick="V='home';draw()">✖</button><div class=bar><i style="width:${Q.i/Q.list.length*100}%"></i></div></div><div class=card><div class=gl id=gl>${girl('think')}</div>`;
- if(Q.t==='ep')h+=`<div class=w>${c.en} <button class=sp onclick="say(Q.c.en)">🔊</button></div><p>O que significa?</p>`;
- else if(Q.t==='pe')h+=`<div class=w>${c.pt}</div><p>Como se diz em inglês?</p>`;
- else h+=`<div class=w>${c.pt}</div><p>Escreva em inglês:</p><input id=ty autocomplete=off autocapitalize=off spellcheck=false onkeydown="if(event.key==='Enter')chkT()"><button class=b onclick="chkT()">Verificar</button>`;
- if(Q.t!=='ty')h+=Q.opts.map((o,k)=>`<button class=op id=o${k} onclick="pick(${k})">${Q.t==='ep'?o.pt:o.en}</button>`).join('');
+ if(Q.t==='ep')h+=`<div class=w style="font-size:${fsz(disp(c.en))}">${disp(c.en)} <button class=sp onclick="say(Q.c.en)">🔊</button></div><p>O que significa?</p>`;
+ else if(Q.t==='pe')h+=`<div class=w style="font-size:${fsz(disp(c.pt))}">${disp(c.pt)}</div><p>Como se diz em inglês?</p>`;
+ else h+=`<div class=w style="font-size:${fsz(disp(c.pt))}">${disp(c.pt)}</div><p>Escreva em inglês:</p><input id=ty autocomplete=off autocapitalize=off spellcheck=false onkeydown="if(event.key==='Enter')chkT()"><button class=b onclick="chkT()">Verificar</button>`;
+ if(Q.t!=='ty')h+=`<div class=ops>`+Q.opts.map((o,k)=>`<button class=op id=o${k} onclick="pick(${k})">${disp(Q.t==='ep'?o.pt:o.en)}</button>`).join('')+`</div>`;
  return h+`</div><div id=fb></div>`}
 function pick(k){
  if(Q.done)return;const ok=Q.opts[k]===Q.c;
