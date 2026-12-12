@@ -32,7 +32,7 @@ input[type=text],input:not([type]){font:inherit;padding:10px;border:2px solid #c
 .end{text-align:center}.end .big{font-size:96px}
 .arena{position:relative;height:min(58vh,440px);margin-top:8px;border-radius:16px;overflow:hidden;background:linear-gradient(#0b0f2f,#2d1b69)}
 .arena:after{content:'🌍🌍🌍🌍🌍🌍🌍🌍';position:absolute;left:0;right:0;bottom:0;height:34px;line-height:34px;font-size:24px;text-align:center;white-space:nowrap;overflow:hidden;background:#1b7a3d66}
-.al{position:absolute;top:0;left:0;text-align:center;will-change:transform}.alx{font-size:36px}
+.al{position:absolute;top:0;left:0;text-align:center;will-change:transform}.alx{font-size:36px}.al.tg .alw{background:#ffe066;box-shadow:0 0 10px #ffe066}
 .alw{display:inline-block;background:#fff;color:#2d2a4a;border-radius:10px;padding:3px 9px;font-weight:700;font-size:18px}
 .gtop{flex:1;font-weight:700}#gi{margin-top:8px;font-size:22px;text-align:center}.xp{font-size:34px;font-weight:800;color:#e17055}
 .gl{display:flex;justify-content:center}.gl svg{max-width:60%;height:auto;animation:pop .4s}@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
@@ -115,7 +115,7 @@ function startRound(){
  save();V='intro';draw()}
 const revPool=t=>reinf().filter(c=>c.s!==t.i);
 function introv(){
- if(Q.introGame)return `<div class="card end"><div class=big>👾</div><h2>Rodada bônus: Invasão alienígena!</h2><p>Aliens com palavras vão descer. Digite a tradução (inglês ↔ português) e aperte <b>Enter</b> antes que cheguem à Terra. Você tem 3 vidas ❤️. Quanto mais você acerta, mais rápido eles vêm!</p><button class=b onclick="launch()">Começar!</button><button class=lnk onclick="V='home';draw()">Voltar</button></div>`;
+ if(Q.introGame)return `<div class="card end"><div class=big>👾</div><h2>Rodada bônus: Invasão alienígena!</h2><p>Aliens com palavras vão descer. Digite a tradução (inglês ↔ português) antes que cheguem à Terra. Quando a palavra estiver certa, o alien explode sozinho. Eles caem devagar e você tem ${GAME.lives} vidas ❤️. Não tenha pressa!</p><button class=b onclick="launch()">Começar!</button><button class=lnk onclick="V='home';draw()">Voltar</button></div>`;
  const t=Q.intro,rv=Math.min(4,revPool(t).length);
  return `<div class="card end"><div class=gl>${girl('think')}</div><p>Nesta rodada você vai aprender:</p><div class=big style="font-size:64px">${t.e}</div><div class=w>${esc(t.n)}</div><p class=sm>${t.c.length} palavras${rv?` + revisão de ${rv} que você errou`:''}</p><button class=b onclick="launch()">Começar!</button><button class=lnk onclick="V='home';draw()">Voltar</button></div>`}
 function launch(){if(Q.introGame)startGame();else begin(Q.intro.c,revPool(Q.intro))}
@@ -188,16 +188,18 @@ function finish(win=true){
  if(!S.day.r&&S.day.d===fmt(new Date())){b+=20;L.push('Primeira rodada do dia +20')}
  S.day.r=(S.day.r||0)+1;if(b)addXp(b);Q.bl=L;save()}
 const ak=t=>t.replace(/\s*\([^)]*\)/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+// Ajustes do jogo (valores fáceis de mexer): queda = segundos base + segundos por letra; m = multiplicador de velocidade
+const GAME={total:12,lives:5,fall:22,perLetter:4,spawn:11,maxAl:2,m0:.7,mMin:.5,mMax:1.4};
 let G=null;
 const gpool=()=>ST.filter(s=>unl(s.i)).flatMap(s=>s.c).filter(c=>!/\s/.test(c.en)&&c.en.length<=13);
 function startGame(){
  Q={game:1,list:[],ok:0,xp:0,cb:0,lv:lvl(),pk:pet().k,ub:ST.map(s=>unl(s.i))};
- G={total:20,spawned:0,kills:0,lives:3,m:1,al:[],nx:.5,cb:0,run:true,pool:gpool(),recent:[]};
+ G={total:GAME.total,spawned:0,kills:0,lives:GAME.lives,m:GAME.m0,al:[],nx:2,cb:0,run:true,pool:gpool(),recent:[]};
  V='game';draw();
  const ar=document.getElementById('arena');G.H=ar.clientHeight;G.W=ar.clientWidth;G.last=performance.now();
  document.getElementById('gi').focus();gHud();G.raf=requestAnimationFrame(tick)}
-function gamev(){return `<div class=hd><button class=lnk onclick="quitGame()">✖</button><div class=gtop id=gs></div></div><div id=arena class=arena></div><input id=gi autocomplete=off autocapitalize=off spellcheck=false placeholder="Digite a tradução e aperte Enter" onkeydown="if(event.key==='Enter')shoot()"><div id=gm class=sm style="min-height:22px;margin-top:6px"></div>`}
-function gHud(){document.getElementById('gs').textContent='🌍'+'❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives)+' · 👾 '+G.kills+'/'+G.total+' · ⭐ '+Q.xp}
+function gamev(){return `<div class=hd><button class=lnk onclick="quitGame()">✖</button><div class=gtop id=gs></div></div><div id=arena class=arena></div><input id=gi autocomplete=off autocapitalize=off spellcheck=false placeholder="Digite a tradução" oninput="typing()" onkeydown="if(event.key==='Enter')shoot()"><div id=gm class=sm style="min-height:22px;margin-top:6px"></div>`}
+function gHud(){document.getElementById('gs').textContent='🌍'+'❤️'.repeat(G.lives)+'🖤'.repeat(GAME.lives-G.lives)+' · 👾 '+G.kills+'/'+G.total+' · ⭐ '+Q.xp}
 function gMsg(t){const m=document.getElementById('gm');if(m)m.textContent=t}
 function spawn(){
  const base=sh(G.pool.slice()).sort((a,b)=>lv(a)-lv(b)).slice(0,Math.max(8,Math.ceil(G.pool.length/2)));
@@ -207,24 +209,28 @@ function spawn(){
  el.className='al';el.innerHTML=`<div class=alw>${esc(disp(c[d]))}</div><div class=alx>👾</div>`;
  document.getElementById('arena').appendChild(el);
  const w=el.offsetWidth||90;
- G.al.push({c,ans:ak(d==='en'?c.pt:c.en),x:Math.random()*Math.max(1,G.W-w-4)+2,y:-70,el});G.spawned++}
+ const ans=ak(d==='en'?c.pt:c.en);G.al.push({c,ans,T:GAME.fall+GAME.perLetter*ans.length,x:Math.random()*Math.max(1,G.W-w-4)+2,y:-70,el});G.spawned++}
 function tick(now){
  if(!G||!G.run)return;
  const dt=Math.min(.1,(now-G.last)/1000);G.last=now;
- const v=G.H/14*G.m;G.nx-=dt;
- if(G.nx<=0&&G.spawned<G.total&&G.al.length<5){spawn();G.nx=Math.max(1.4,3.4/G.m)}
- for(const a of G.al.slice()){a.y+=v*dt;a.el.style.transform=`translate(${a.x}px,${a.y}px)`;if(a.y>G.H-90)hit(a)}
+ G.nx-=dt;if(!G.al.length&&G.nx>1.5)G.nx=1.5;
+ if(G.nx<=0&&G.spawned<G.total&&G.al.length<(G.m>1.2?GAME.maxAl+1:GAME.maxAl)){spawn();G.nx=Math.max(5,GAME.spawn/G.m)}
+ for(const a of G.al.slice()){a.y+=(G.H-20)/a.T*G.m*dt;a.el.style.transform=`translate(${a.x}px,${a.y}px)`;if(a.y>G.H-90)hit(a)}
  if(G.lives<=0)return endGame(false);
  if(G.spawned>=G.total&&!G.al.length)return endGame(true);
  G.raf=requestAnimationFrame(tick)}
-function boom(a){G.al.splice(G.al.indexOf(a),1);a.el.querySelector('.alx').textContent='💥';setTimeout(()=>a.el.remove(),300)}
-function hit(a){boom(a);G.lives--;G.m=Math.max(.75,G.m*.85);G.cb=0;mark(a.c,false);gMsg('💥 Era: '+disp(a.c.en)+' = '+disp(a.c.pt));gHud()}
+function boom(a){G.al.splice(G.al.indexOf(a),1);G.al.forEach(x=>x.el.classList.remove('tg'));a.el.querySelector('.alx').textContent='💥';setTimeout(()=>a.el.remove(),300)}
+function hit(a){boom(a);G.lives--;G.m=Math.max(GAME.mMin,G.m*.85);G.cb=0;mark(a.c,false);gMsg('💥 Era: '+disp(a.c.en)+' = '+disp(a.c.pt));gHud()}
+function typing(){
+ const v=ak(document.getElementById('gi').value);
+ G.al.forEach(a=>a.el.classList.toggle('tg',!!v&&a.ans.startsWith(v)));
+ if(v&&G.al.some(a=>a.ans===v)&&!G.al.some(a=>a.ans!==v&&a.ans.startsWith(v)))shoot()}
 function shoot(){
  const i=document.getElementById('gi'),v=ak(i.value);i.value='';if(!v)return;
  const a=G.al.filter(x=>x.ans===v).sort((x,y)=>y.y-x.y)[0];
  if(!a){gMsg('Tente de novo!');return}
  boom(a);mark(a.c,true);G.kills++;G.cb++;const g=G.cb%5===0?30:10;addXp(g);
- G.m=Math.min(2.2,G.m*1.04);say(a.c.en);gMsg('✅ '+disp(a.c.en)+' = '+disp(a.c.pt)+' +'+g+' XP'+(g>10?' 🔥':''));gHud()}
+ G.m=Math.min(GAME.mMax,G.m*1.03);say(a.c.en);gMsg('✅ '+disp(a.c.en)+' = '+disp(a.c.pt)+' +'+g+' XP'+(g>10?' 🔥':''));gHud()}
 function endGame(win){G.run=false;cancelAnimationFrame(G.raf);Q.ok=G.kills;Q.list=new Array(G.total);finish(win);V='end';draw()}
 function quitGame(){if(G){G.run=false;cancelAnimationFrame(G.raf)}V='home';draw()}
 let pt;
